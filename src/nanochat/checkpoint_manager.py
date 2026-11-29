@@ -7,10 +7,10 @@ import json
 import logging
 import torch
 
-from src.common import get_base_dir
-from src.gpt import GPT, GPTConfig
-from src.tokenizer import get_tokenizer
-from src.common import setup_default_logging
+from src.nanochat.common import get_base_dir
+from src.nanochat.gpt import GPT, GPTConfig
+from src.nanochat.tokenizer import get_tokenizer
+from src.nanochat.common import setup_default_logging
 
 # Set up logging
 setup_default_logging()

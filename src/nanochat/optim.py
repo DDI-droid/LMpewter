@@ -12,7 +12,7 @@ Further contributions from @karpathy and @chrisjmccormick.
 import torch
 import torch.distributed as dist
 from torch import Tensor
-from src.common import COMPUTE_DTYPE
+from src.nanochat.common import COMPUTE_DTYPE
 
 # -----------------------------------------------------------------------------
 """

@@ -6,9 +6,9 @@ import os
 import time
 import argparse
 import torch
-from src.tokenizer import RustBPETokenizer
-from src.common import get_base_dir
-from src.dataset import parquets_iter_batched
+from src.nanochat.tokenizer import RustBPETokenizer
+from src.nanochat.common import get_base_dir
+from src.nanochat.dataset import parquets_iter_batched
 
 # -----------------------------------------------------------------------------
 # Parse command line arguments

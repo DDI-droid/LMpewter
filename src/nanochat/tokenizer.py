@@ -262,14 +262,14 @@ class RustBPETokenizer:
 # nanochat-specific convenience functions
 
 def get_tokenizer():
-    from src.common import get_base_dir
+    from src.nanochat.common import get_base_dir
     base_dir = get_base_dir()
     tokenizer_dir = os.path.join(base_dir, "tokenizer")
     return RustBPETokenizer.from_directory(tokenizer_dir)
 
 def get_token_bytes(device="cpu"):
     import torch
-    from src.common import get_base_dir
+    from src.nanochat.common import get_base_dir
     base_dir = get_base_dir()
     tokenizer_dir = os.path.join(base_dir, "tokenizer")
     token_bytes_path = os.path.join(tokenizer_dir, "token_bytes.pt")

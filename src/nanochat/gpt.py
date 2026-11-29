@@ -19,11 +19,11 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from src.common import get_dist_info, print0, COMPUTE_DTYPE
-from src.optim import MuonAdamW
+from src.nanochat.common import get_dist_info, print0, COMPUTE_DTYPE
+from src.nanochat.optim import MuonAdamW
 
 # Our custom Flash Attention module that automatically uses FA3 when compatible and SDPA fallback otherwise
-from src.flash_attention import flash_attn
+from src.nanochat.flash_attention import flash_attn
 
 @dataclass
 class GPTConfig:

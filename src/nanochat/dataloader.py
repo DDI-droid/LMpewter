@@ -19,8 +19,8 @@ https://github.com/karpathy/nanochat/blob/3c3a3d7/nanochat/dataloader.py#L78-L11
 import torch
 import pyarrow.parquet as pq
 
-from src.common import get_dist_info
-from src.dataset import list_parquet_files
+from src.nanochat.common import get_dist_info
+from src.nanochat.dataset import list_parquet_files
 
 def _document_batches(split, resume_state_dict, tokenizer_batch_size):
     """

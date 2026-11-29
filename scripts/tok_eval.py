@@ -2,8 +2,8 @@
 Evaluate compression ratio of the tokenizer.
 """
 
-from src.tokenizer import get_tokenizer, RustBPETokenizer
-from src.dataset import parquets_iter_batched
+from src.nanochat.tokenizer import get_tokenizer, RustBPETokenizer
+from src.nanochat.dataset import parquets_iter_batched
 
 # Random text I got from a random website this morning
 news_text = r"""

@@ -5,7 +5,7 @@ python -m pytest tests/test_engine.py -v
 """
 
 import torch
-from src.engine import KVCache, Engine
+from src.nanochat.engine import KVCache, Engine
 from dataclasses import dataclass
 
 

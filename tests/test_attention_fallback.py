@@ -15,9 +15,9 @@ Note on test structure:
 """
 import torch
 import pytest
-import src.flash_attention as fa_module
-from src.flash_attention import flash_attn, HAS_FA3
-from src.engine import KVCache
+import src.nanochat.flash_attention as fa_module
+from src.nanochat.flash_attention import flash_attn, HAS_FA3
+from src.nanochat.engine import KVCache
 
 
 def set_impl(impl):

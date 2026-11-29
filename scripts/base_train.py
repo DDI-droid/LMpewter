@@ -25,14 +25,14 @@ import wandb
 import torch
 import torch.distributed as dist
 
-from src.gpt import GPT, GPTConfig, Linear
-from src.dataloader import tokenizing_distributed_data_loader_bos_bestfit, tokenizing_distributed_data_loader_with_state_bos_bestfit
-from src.common import compute_init, compute_cleanup, print0, DummyWandb, print_banner, get_base_dir, autodetect_device_type, get_peak_flops, COMPUTE_DTYPE, COMPUTE_DTYPE_REASON, is_ddp_initialized
-from src.tokenizer import get_tokenizer, get_token_bytes
-from src.checkpoint_manager import save_checkpoint, load_checkpoint
-from src.loss_eval import evaluate_bpb
-from src.engine import Engine
-from src.flash_attention import HAS_FA3
+from src.nanochat.gpt import GPT, GPTConfig, Linear
+from src.nanochat.dataloader import tokenizing_distributed_data_loader_bos_bestfit, tokenizing_distributed_data_loader_with_state_bos_bestfit
+from src.nanochat.common import compute_init, compute_cleanup, print0, DummyWandb, print_banner, get_base_dir, autodetect_device_type, get_peak_flops, COMPUTE_DTYPE, COMPUTE_DTYPE_REASON, is_ddp_initialized
+from src.nanochat.tokenizer import get_tokenizer, get_token_bytes
+from src.nanochat.checkpoint_manager import save_checkpoint, load_checkpoint
+from src.nanochat.loss_eval import evaluate_bpb
+from src.nanochat.engine import Engine
+from src.nanochat.flash_attention import HAS_FA3
 from scripts.base_eval import evaluate_core
 print_banner()
 
@@ -100,7 +100,7 @@ use_dummy_wandb = args.run == "dummy" or not master_process
 wandb_run = DummyWandb() if use_dummy_wandb else wandb.init(project="nanochat", name=args.run, config=user_config)
 
 # Flash Attention status
-from src.flash_attention import USE_FA3
+from src.nanochat.flash_attention import USE_FA3
 using_fa3 = USE_FA3
 if using_fa3:
     print0("✓ Using Flash Attention 3: efficient, new and awesome.")
@@ -170,7 +170,7 @@ if args.fp8:
         print0("Warning: FP8 training requires CUDA, ignoring --fp8 flag")
     else:
         # our custom fp8 is simpler than torchao, written for exact API compatibility
-        from src.fp8 import Float8LinearConfig, convert_to_float8_training
+        from src.nanochat.fp8 import Float8LinearConfig, convert_to_float8_training
         # from torchao.float8 import Float8LinearConfig, convert_to_float8_training
         import torch.nn as nn
 

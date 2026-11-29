@@ -39,9 +39,9 @@ import json
 import time
 import torch
 
-from src.common import compute_init, compute_cleanup, autodetect_device_type, get_peak_bandwidth, get_peak_flops
-from src.checkpoint_manager import load_model
-from src.engine import Engine
+from src.nanochat.common import compute_init, compute_cleanup, autodetect_device_type, get_peak_bandwidth, get_peak_flops
+from src.nanochat.checkpoint_manager import load_model
+from src.nanochat.engine import Engine
 
 # -----------------------------------------------------------------------------
 # Measurement

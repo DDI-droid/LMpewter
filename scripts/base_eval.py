@@ -28,13 +28,13 @@ import tempfile
 import argparse
 import torch
 
-from src.common import compute_init, compute_cleanup, print0, get_base_dir, autodetect_device_type, download_file_with_lock
-from src.tokenizer import get_token_bytes
-from src.checkpoint_manager import load_model
-from src.core_eval import evaluate_task
-from src.dataloader import tokenizing_distributed_data_loader_bos_bestfit
-from src.loss_eval import evaluate_bpb
-from src.engine import Engine
+from src.nanochat.common import compute_init, compute_cleanup, print0, get_base_dir, autodetect_device_type, download_file_with_lock
+from src.nanochat.tokenizer import get_token_bytes
+from src.nanochat.checkpoint_manager import load_model
+from src.nanochat.core_eval import evaluate_task
+from src.nanochat.dataloader import tokenizing_distributed_data_loader_bos_bestfit
+from src.nanochat.loss_eval import evaluate_bpb
+from src.nanochat.engine import Engine
 
 # -----------------------------------------------------------------------------
 # CORE evaluation

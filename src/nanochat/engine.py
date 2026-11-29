@@ -17,8 +17,8 @@ import signal
 import warnings
 from contextlib import contextmanager
 from collections import deque
-from src.common import compute_init, autodetect_device_type, COMPUTE_DTYPE
-from src.checkpoint_manager import load_model
+from src.nanochat.common import compute_init, autodetect_device_type, COMPUTE_DTYPE
+from src.nanochat.checkpoint_manager import load_model
 
 # -----------------------------------------------------------------------------
 # Calculator tool helpers
