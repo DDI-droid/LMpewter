@@ -44,6 +44,15 @@ def test_to_base_roundtrip(n, base):
     assert int(to_base(n, base), base) == n
 
 
+def test_digits_above_nine_are_capital_letters():
+    assert to_base(255, 16) == "FF"
+    assert to_base(35, 36) == "Z"
+    ds = AdditionDataset(base=16, min_digits=8, max_digits=8)
+    rng = random.Random(0)
+    text = "".join(ds.sample(rng).prompt for _ in range(100))
+    assert not any(c.islower() for c in text)
+
+
 @pytest.mark.parametrize("kw", [
     dict(),
     dict(base=2, max_digits=20),

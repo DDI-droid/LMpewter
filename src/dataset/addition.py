@@ -25,7 +25,7 @@ import torch
 
 from src.nanochat.common import get_dist_info
 
-DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz" # digit symbols, so base <= 36
+DIGITS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" # digit symbols, so base <= 36
 
 
 def to_base(n, base):
