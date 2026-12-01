@@ -142,3 +142,31 @@ def test_loader_seeds_and_ranks(monkeypatch):
     monkeypatch.setenv("LOCAL_RANK", "1")
     monkeypatch.setenv("WORLD_SIZE", "2")
     assert not torch.equal(rank0, first(0))
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA")
+def test_loader_cuda_matches_cpu():
+    tok = CharTokenizer()
+    ds = AdditionDataset()
+    x, y = next(addition_data_loader(ds, tok, 32, device="cuda", seed=0))
+    torch.cuda.synchronize()
+    assert x.is_cuda and y.is_cuda
+    cx, cy = next(addition_data_loader(ds, tok, 32, device="cpu", seed=0))
+    assert torch.equal(x.cpu(), cx) and torch.equal(y.cpu(), cy)
+
+
+@pytest.mark.parametrize("device", ["cpu"] + (["cuda"] if torch.cuda.is_available() else []))
+def test_batch_runs_through_nanochat_gpt(device):
+    from src.nanochat.gpt import GPT, GPTConfig
+    tok = CharTokenizer()
+    ds = AdditionDataset(max_digits=5)
+    x, y = next(addition_data_loader(ds, tok, 8, device=device))
+    config = GPTConfig(sequence_len=x.size(1), vocab_size=tok.bos + 1, n_layer=2,
+                       n_head=2, n_kv_head=2, n_embd=64, window_pattern="L")
+    with torch.device("meta"):
+        model = GPT(config)
+    model.to_empty(device=device)
+    model.init_weights()
+    loss = model(x, y)
+    assert torch.isfinite(loss)
+    loss.backward()
